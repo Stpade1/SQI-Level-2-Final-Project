@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-image: url(https://ibadantechexpo.com/wp-content/uploads/2025/03/Frame-1000001456-1.png);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: kanit, sans-serif;
+            overflow-x: hidden;
+        }
+        #navbar {
+            background-color: #141843;
+            font-family: kanit, sans-serif;
+            color: white;
+            position: relative;
+            z-index: 1000;
+            border-bottom: #313ba4 1.2px solid;
+        }
+        .nav-link:hover {
+            color: #FEB20F !important;
+        }
+        .navbar-toggler {
+            border-color: white;
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+        .btn:hover {
+            background-color: #e0a00b;
+        }
+        #page-title {
+            font-size: 58px;
+            font-weight: bold;
+            padding: 50px 20px 0;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        @media (max-width: 768px) {
+            #page-title {
+                font-size: 32px;
+            }
+        }
+
+        .video-section {
+            padding: 60px 20px 80px;
+        }
+        .video-container {
+            width: 60%;
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #FEB20F;
+            box-shadow: 0 0 300px rgba(254, 178, 15, 0.3);
+            position: relative;
+            cursor: pointer;
+        }
+        .video-thumbnail {
+            width: 100%;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .video-container:hover .video-thumbnail {
+            transform: scale(1.04);
+        }
+        .play-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .play-btn {
+            width: 80px;
+            height: 80px;
+            background: red;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        .video-container:hover .play-btn {
+            transform: scale(1.15);
+        }
+        .play-btn svg {
+            width: 35px;
+            height: 35px;
+            fill: white;
+            margin-left: 6px;
+        }
+
+        .hover-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(10,14,60,0.95) 0%, rgba(10,14,60,0.5) 50%, rgba(0,0,0,0.15) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+        .video-container:hover .hover-overlay {
+            opacity: 1;
+        }
+        .hover-title {
+            color: #FEB20F;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .hover-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .hover-features span {
+            background: rgba(254,178,15,0.15);
+            border: 1px solid rgba(254,178,15,0.4);
+            color: #FEB20F;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .hover-desc {
+            color: rgba(255,255,255,0.85);
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+        .hover-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #FEB20F;
+            color: #141843;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 8px 18px;
+            border-radius: 6px;
+            width: fit-content;
+        }
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0; left: 0;
+            border: none;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .video-container {
+                width: 95%;
+            }
+        }
+    .marquee-section {
+        position: relative;
+        overflow: hidden;
+        background: transparent;
+        padding: -10px 0 0 0;
+    }
+
+    .marquee-text {
+        display: flex;
+        white-space: nowrap;
+        animation: marquee-scroll 7s linear infinite;
+    }
+
+    .marquee-text span {
+        font-size: 80px;
+        font-weight: 900;
+        color: rgba(255, 255, 255, 0.15);
+        text-transform: uppercase;
+        padding-right: 60px;
+        letter-spacing: 4px;
+        font-family: kanit, sans-serif;
+    }
+
+    @keyframes marquee-scroll {
+        0%   { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+
+    .cityscape {
+        width: 100%;
+        display: block;
+        margin-top: -40px;
+    }
+    .about-section {
+        background-color: #ffffff;
+        padding: 80px 100px;
+        display: flex;
+        align-items: center;
+        gap: 80px;
+        border-top: 4px solid #FEB20F;
+        border-bottom: 4px solid #FEB20F;
+    }
+
+    .about-left {
+        flex: 1;
+        min-width: 280px;
+    }
+
+    .about-left h2 {
+        font-size: 87px;
+        font-weight: 600;
+        line-height: 1;
+        font-family: kanit, sans-serif;
+        color: #111111;
+    }
+
+    .about-left h2 span {
+        color: #FEB20F;
+        display: block;
+    }
+
+    .about-right {
+        flex: 1.2;
+    }
+
+    .about-right p {
+        font-size: 17px;
+        color: #111111;
+        line-height: 1.7;
+        margin-bottom: 24px;
+        font-family: kanit, sans-serif;
+    }
+
+    @media (max-width: 768px) {
+        .about-section {
+            flex-direction: column;
+            padding: 50px 24px;
+            gap: 30px;
+        }
+        .about-left h2 {
+            font-size: 48px;
+        }
+        .about-right {
+            width: 100%;
+        }
+    }
+    .event-image-banner {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
+        filter: brightness(0.5);
+    }
+
+    .event-details-section {
+        background-color: #22a527;
+        padding: 50px 60px 60px;
+    }
+
+    .event-details-section h2 {
+        color: white;
+        font-size: 40px;
+        font-weight: 600;
+        font-family: kanit, sans-serif;
+        margin-bottom: 40px;
+    }
+
+    .event-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+    }
+
+    .stat-card {
+        background-color: #FEB20F;
+        border-radius: 4px;
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+    .stat-card .stat-number {
+        font-size: 65px;
+        font-weight: 600;
+        color: white;
+        line-height: 1;
+        font-family: kanit, sans-serif;
+        margin-bottom: 8px;
+    }
+
+    .stat-card .stat-label {
+        font-size: 18px;
+        font-weight: 600;
+        color: white;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: kanit, sans-serif;
+    }
+
+    @media (max-width: 768px) {
+        .event-stats {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .event-details-section {
+            padding: 40px 24px;
+        }
+        .stat-card .stat-number {
+            font-size: 42px;
+        }
+    }
+    .venue-outer {
+        background-color: #ffffff;
+        padding: 70px 150px;
+    }
+
+    .venue-section {
+        background-color: #f5f0e8;
+        padding: 50px 60px;
+        border-radius: 30px;
+    }
+
+    .venue-card {
+        background-color: #FEB20F;
+        border-radius: 20px;
+        padding: 14px;
+        display: flex;
+        gap: 14px;
+        align-items: stretch;
+    }
+
+    .venue-image {
+        flex: 1.2;
+        border-radius: 12px;
+        overflow: hidden;
+        min-height: 380px;
+    }
+
+    .venue-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .venue-info {
+        flex: 1;
+        background-color: #141843;
+        border-radius: 12px;
+        padding: 50px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 32px;
+    }
+
+    .venue-info-item h3 {
+        color: white;
+        font-size: 22px;
+        font-weight: 400;
+        font-family: kanit, sans-serif;
+        margin-bottom: 6px;
+    }
+
+    .venue-info-item p {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 17px;
+        font-family: kanit, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    @media (max-width: 768px) {
+        .venue-outer {
+            padding: 30px 16px;
+        }
+        .venue-section {
+            padding: 30px 20px;
+        }
+        .venue-card {
+            flex-direction: column;
+        }
+        .venue-image {
+            min-height: 220px;
+        }
+        .venue-info {
+            padding: 30px 24px;
+        }
+        .venue-info-item h3 {
+            font-size: 18px;
+        }
+        .venue-info-item p {
+            font-size: 15px;
+        }
+    }
+    .speakers-section {
+        background-color: #ffffff;
+        padding: 60px 150px 70px;
+    }
+
+    .speakers-heading h2 {
+        font-size: 45px;
+        font-weight: 600;
+        line-height: 1;
+        font-family: kanit, sans-serif;
+        color: #111111;
+        margin: 0;
+    }
+
+    .speakers-heading h2 span {
+        color: #FEB20F;
+        display: block;
+    }
+
+    @media (max-width: 768px) {
+        .speakers-section {
+            padding: 50px 24px 30px;
+        }
+        .speakers-heading h2 {
+            font-size: 38px;
+        }
+    }
+    .speakers-slider-section {
+        background-color: #ffffff;
+        padding: 20px 60px 60px;
+        position: relative;
+    }
+
+    .slider-wrapper {
+        overflow: hidden;
+        position: relative;
+    }
+
+    .slider-track {
+        display: flex;
+        gap: 24px;
+        transition: transform 0.4s ease;
+    }
+
+    .speaker-card {
+        min-width: calc(33.333% - 16px);
+        border-radius: 80px 0 80px 0;
+        overflow: hidden;
+        position: relative;
+        background-color: #FEB20F;
+        flex-shrink: 0;
+    }
+
+    .speaker-card img {
+        width: 100%;
+        height: 380px;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+    }
+
+    .speaker-info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 18px 24px 20px;
+        clip-path: polygon(0 20%, 85% 0%, 100% 20%, 100% 100%, 0 100%);
+        padding-top: 30px;
+    }
+
+    .speaker-info h3 {
+        color: white;
+        font-size: 20px;
+        font-weight: 900;
+        font-family: kanit, sans-serif;
+        margin: 0 0 4px;
+    }
+
+    .speaker-info p {
+        color: rgba(255,255,255,0.8);
+        font-size: 14px;
+        font-family: kanit, sans-serif;
+        margin: 0;
+    }
+
+    .slider-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255,255,255,0.9);
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+        cursor: pointer;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #141843;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .slider-btn.prev { left: 10px; }
+    .slider-btn.next { right: 10px; }
+    .slider-btn:hover { background: #FEB20F; color: white; }
+
+    /* Dots */
+    .slider-dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 28px;
+    }
+
+    .slider-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #cccccc;
+        cursor: pointer;
+        display: inline-block;
+        transition: background 0.3s;
+    }
+
+    .slider-dots span.active {
+        background: #FEB20F;
+    }
+
+    @media (max-width: 768px) {
+        .speakers-slider-section {
+            padding: 20px 20px 40px;
+        }
+        .speaker-card {
+            min-width: calc(100% - 0px);
+        }
+    }
+    .tickets-section {
+        background-color: #ffffff;
+        padding: 10px 150px 30px;
+        overflow: visible;
+    }
+
+    .tickets-heading h2 {
+        font-size: 45px;
+        font-weight:600;
+        color: #111111;
+        font-family: kanit, sans-serif;
+        margin-bottom: 16px;
+    }
+
+    .tickets-heading p {
+        font-size: 16px;
+        color: #666666;
+        line-height: 1.7;
+        max-width: 500px;
+        font-family: kanit, sans-serif;
+        margin: 0;
+    }
+
+    @media (max-width: 768px) {
+        .tickets-section {
+            padding: 40px 24px 30px;
+        }
+        .tickets-heading h2 {
+            font-size: 34px;
+        }
+    }
+    .tickets-grid {
+        background-color: #ffffff;
+        padding: 20px 80px 80px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        align-items: start;
+        overflow:visible;
+    }
+
+    .ticket-card {
+        border-radius: 16px;
+        padding: 30px 24px;
+        position: relative;
+        margin-top: 40px;
+    }
+
+    .ticket-card.basic  { background-color: #22a527; }
+    .ticket-card.vip    { background-color: #3b3fe8; }
+    .ticket-card.vvip   { background-color: #FEB20F; }
+
+    /* Ticket image floating on top */
+    .ticket-img {
+        position: absolute;
+        top: -40px;
+        right: 20px;
+        width: 130px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .ticket-card h3 {
+        color: white;
+        font-size: 20px;
+        font-weight: 600;
+        font-family: kanit, sans-serif;
+        margin-bottom: 16px;
+        line-height: 1.3;
+    }
+
+    .ticket-card.vvip h3 { color: #111111; }
+
+    .ticket-price {
+        color: white;
+        font-size: 52px;
+        font-weight: 600;
+        font-family: kanit, sans-serif;
+        margin-bottom: 20px;
+        line-height: 1;
+    }
+
+    .ticket-card.vvip .ticket-price { color: #111111; }
+
+    .ticket-buy-btn {
+        width: 100%;
+        padding: 16px;
+        font-size: 16px;
+        font-weight: 600;
+        font-family: kanit, sans-serif;
+        text-transform: uppercase;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-bottom: 24px;
+        letter-spacing: 1px;
+    }
+
+    .ticket-card.basic  .ticket-buy-btn { background-color: #FEB20F; color: #111111; }
+    .ticket-card.vip    .ticket-buy-btn { background-color: #FEB20F; color: #111111; }
+    .ticket-card.vvip   .ticket-buy-btn { background-color: #2d2d2d; color: white; }
+
+    .ticket-buy-btn:hover { opacity: 0.9; }
+
+    .ticket-desc {
+        color: rgba(255,255,255,0.9);
+        font-size: 15px;
+        font-family: kanit, sans-serif;
+        line-height: 1.6;
+    }
+
+    .ticket-card.vvip .ticket-desc { color: #111111; }
+
+    .ticket-features {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .ticket-features li {
+        color: rgba(255,255,255,0.9);
+        font-size: 15px;
+        font-family: kanit, sans-serif;
+        line-height: 1.5;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .ticket-card.vvip .ticket-features li { color: #111111; }
+
+    .ticket-features li::before {
+        content: '';
+        min-width: 22px;
+        height: 22px;
+        background-color: rgba(0,0,0,0.25);
+        border-radius: 50%;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+        background-size: 14px;
+        background-repeat: no-repeat;
+        background-position: center;
+        display: inline-block;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    @media (max-width: 768px) {
+        .tickets-grid {
+            grid-template-columns: 1fr;
+            padding: 20px 24px 40px;
+        }
+    }
+    
+    .awards-section {
+        background-color: #141843;
+        padding: 70px 150px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+    }
+
+    .awards-left {
+        flex: 1;
+    }
+
+    .awards-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0;
+        margin-bottom: 24px;
+    }
+    .awards-badge .badge {
+        color: #FEB20F;
+        font-size: 18px;
+        font-weight: 600;
+        padding: 4px 8px;
+        letter-spacing: 4px;
+        font-family: kanit, sans-serif;
+    }
+
+    .awards-left h2 {
+        color: white;
+        font-size: 58px;
+        font-weight: 600;
+        font-family: kanit, sans-serif;
+        line-height: 1.1;
+        margin-bottom: 20px;
+    }
+
+    .awards-left p {
+        color: rgba(255,255,255,0.75);
+        font-size: 17px;
+        font-family: kanit, sans-serif;
+        margin-bottom: 32px;
+        line-height: 1.6;
+    }
+
+    .awards-vote-btn {
+        background-color: #eeb333;
+        color: #111111;
+        border: none;
+        padding: 16px 40px;
+        font-size: 16px;
+        font-weight: 600;
+        font-family: kanit, sans-serif;
+        text-transform: uppercase;
+        border-radius: 6px;
+        cursor: pointer;
+        letter-spacing: 1px;
+    }
+
+    .awards-vote-btn:hover {
+        background-color: #edaf1d;
+    }
+
+    .awards-right {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .awards-trophy-circle {
+        width: 410px;
+        height: 420px;
+        border-radius: 50%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .awards-trophy-circle img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+        .awards-section {
+            flex-direction: column;
+            padding: 50px 24px;
+            text-align: center;
+        }
+        .awards-left h2 {
+            font-size: 38px;
+        }
+        .awards-trophy-circle {
+            width: 280px;
+            height: 280px;
+        }
+        .awards-badge {
+            margin: 0 auto 24px;
+        }
+    }
+    .testimonials-section {
+        background-color: #141843;
+        padding: 70px 150px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+    }
+
+    .testimonials-left {
+        flex: 1;
+    }
+
+    .testimonials-label {
+        color: #FEB20F;
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        font-family: kanit, sans-serif;
+        margin-bottom: 24px;
+    }
+
+    .testimonials-left h2 {
+        color: white;
+        font-size: 60px;
+        font-weight: 700;
+        font-family: kanit, sans-serif;
+        line-height: 1.1;
+        margin: 0;
+    }
+
+    .testimonials-right {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+    }
+
+    .testimonials-img {
+        width: 100%;
+        max-width: 550px;
+        border-radius: 3px;
+        object-fit: cover;
+        display: block;
+    }
+
+    @media (max-width: 768px) {
+        .testimonials-section {
+            flex-direction: column;
+            padding: 50px 24px;
+        }
+        .testimonials-left h2 {
+            font-size: 38px;
+        }
+        .testimonials-img {
+            max-width: 100%;
+        }
+    }
+    .testimonials-cards-section {
+        background-color: #141843;
+        padding: 0 80px 60px;
+        position: relative;
+    }
+
+    .testimonials-slider-wrapper {
+        overflow: hidden;
+        width: 100%;
+    }
+
+    .testimonials-track {
+        display: flex;
+        gap: 24px;
+        transition: transform 0.5s ease;
+        width: max-content;
+    }
+
+    #ts1:checked ~ .testimonials-slider-wrapper .testimonials-track {
+        transform: translateX(0%);
+    }
+    #ts2:checked ~ .testimonials-slider-wrapper .testimonials-track {
+        transform: translateX(-20%);
+    }
+    #ts3:checked ~ .testimonials-slider-wrapper .testimonials-track {
+        transform: translateX(-40%);
+    }
+    #ts4:checked ~ .testimonials-slider-wrapper .testimonials-track {
+        transform: translateX(-60%);
+    }
+
+    .testimonial-card {
+        width: 350px;
+        height: 50%;
+        background-color: #1c215d;
+        border-radius: 18px;
+        border: 0.1px #e8eaf6;
+        padding: 30px 20px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+    }
+.last-card {
+    cursor: default;
+}
+
+    .testimonial-quote-icon {
+        font-size: 120px;
+        color: white;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        line-height: 1;
+        margin-bottom: 2px;
+    }
+
+    .testimonial-text {
+        color: white;
+        font-size: 18px;
+        font-style: italic;
+        font-weight: 400;
+        font-family: kanit, sans-serif;
+        line-height: 1.7;
+        margin-bottom: 24px;
+        flex: 1;
+        overflow: visible;
+        white-space: normal;
+        word-wrap:break-word;
+        padding: 1px 5px;
+    }
+
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: auto;
+    }
+
+    .testimonial-author img {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #FEB20F;
+    }
+
+    .testimonial-author-info h4 {
+        color: white;
+        font-size: 20px;
+        font-weight: 500;
+        font-style: italic;
+        font-family: kanit, sans-serif;
+        margin: 0 0 2px;
+    }
+
+    .testimonial-author-info p {
+        color: rgba(255,255,255,0.7);
+        font-size: 18px;
+        font-style: italic;
+        font-family: kanit, sans-serif;
+        margin: 0;
+    }
+
+    .testimonials-dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 32px;
+    }
+
+    .testimonials-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.3);
+        cursor: pointer;
+        display: inline-block;
+        transition: background 0.3s;
+    }
+
+    .testimonials-dots span.active {
+        background: white;
+    }
+
+    @media (max-width: 768px) {
+        .testimonials-cards-section {
+            padding: 0 24px 40px;
+        }
+        .testimonial-card {
+            min-width: 100%;
+        }
+    }
+
+    .sponsors-section {
+        background-color: #FEB20F;
+        padding: 60px 80px;
+        position: relative;
+    }
+
+    .sponsors-label {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        font-family: kanit, sans-serif;
+        color: #111111;
+        margin-bottom: 40px;
+    }
+
+    .sponsors-slider-wrapper {
+        overflow: hidden;
+        width: 100%;
+    }
+
+    .sponsors-track {
+        display: flex;
+        gap: 5px;
+        transition: transform 0.4s ease;
+        align-items: center;
+    }
+
+    .sponsor-logo {
+        min-width: calc((100% - 5px) / 2); 
+        flex-shrink: 0;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        box-sizing: border-box;
+        height: 120px;
+    }
+
+    .sponsor-logo img {
+        max-width: 100%;
+        max-height: 80px;
+        object-fit: contain;
+        width:auto;
+    }
+
+
+    .sponsor-logo.colored img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: cover;
+        width:auto;
+    }
+
+    .sponsors-btn {
+        position: absolute;
+        top: 55%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        font-size: 32px;
+        cursor: pointer;
+        color: rgba(255,255,255,0.8);
+        z-index: 10;
+        padding: 10px;
+    }
+
+    .sponsors-btn:hover { color: white; }
+    .sponsors-btn.prev { left: 20px; }
+    .sponsors-btn.next { right: 20px; }
+
+    .sponsors-dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 28px;
+    }
+
+    .sponsors-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.5);
+        cursor: pointer;
+        display: inline-block;
+        transition: background 0.3s;
+    }
+
+    .sponsors-dots span.active {
+        background: white;
+    }
+
+    @media (max-width: 768px) {
+        .sponsors-section {
+            padding: 40px 24px;
+        }
+        .sponsor-logo {
+            min-width: 100%;
+        }
+    }
+
+    .why-sponsor-section {
+        background-color: #e8eaf6;
+        padding: 70px 100px;
+    }
+
+    .why-sponsor-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 50px;
+    }
+
+    .why-sponsor-header h2 {
+        font-size: 45px;
+        font-weight: 650;
+        color: #111111;
+        font-family: kanit, sans-serif;
+        margin: 0;
+    }
+
+    .download-btn {
+        background: linear-gradient(135deg, #3b3fe8, #2d31c7);
+        color: white;
+        border: none;
+        padding: 20px 40px;
+        font-size: 15px;
+        font-weight: 900;
+        font-family: kanit, sans-serif;
+        text-transform: uppercase;
+        border-radius: 8px;
+        cursor: pointer;
+        letter-spacing: 1px;
+        text-align: center;
+        max-width: 220px;
+        line-height: 1.4;
+    }
+
+    .download-btn:hover {
+        background: linear-gradient(135deg, #2d31c7, #1e22a8);
+    }
+
+    .why-sponsor-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        align-items: stretch;
+    }
+
+    .why-card {
+        background-color: #141843;
+        padding: 32px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        transition: background-color 0.3s ease, transform 0.2s ease; 
+        cursor: pointer;
+    }
+
+    .why-card:hover {
+    background-color: #FEB20F;
+    transform: translateY(-6px); 
+    }
+
+    .why-card:hover h3 {
+    color: white;
+    }
+
+    .why-card:hover p {
+    color: rgba(255,255,255,0.9);
+    }
+
+    .why-card-icon {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+        filter: brightness(0) invert(1);  
+    }
+
+    .why-card h3 {
+        color: white;
+        font-size: 22px;
+        font-weight: 600;
+        font-family: kanit, sans-serif;
+        line-height: 1.2;
+        margin: 0;
+    }
+
+    .why-card p {
+        color: rgba(255,255,255,0.85);
+        font-size: 15px;
+        font-family: kanit, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    @media (max-width: 768px) {
+        .why-sponsor-section {
+            padding: 50px 24px;
+        }
+        .why-sponsor-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+        }
+        .why-sponsor-header h2 {
+            font-size: 36px;
+        }
+        .why-sponsor-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .download-btn {
+            max-width: 100%;
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .why-sponsor-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .footer-section {
+        background-color: #141843;
+        padding: 60px 120px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+    }
+
+    .footer-logo img {
+        width: 350px; height: auto;
+        object-fit: contain;
+    }
+
+    .footer-contact h3 {
+        color: white;
+        font-size: 22px;
+        font-weight: 600;
+        font-family: kanit, sans-serif;
+        margin-bottom: 16px;
+    }
+
+    .footer-contact p {
+        color: rgba(255,255,255,0.85);
+        font-size: 17px;
+        font-family: kanit, sans-serif;
+        margin-bottom: 12px;
+    }
+
+    .footer-email {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: rgba(255,255,255,0.85);
+        font-size: 17px;
+        font-family: kanit, sans-serif;
+        margin-bottom: 24px;
+    }
+
+    .footer-email-icon {
+        width: 28px;
+        height: 28px;
+        border: 2px solid rgba(255,255,255,0.6);
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 14px;
+    }
+
+    .footer-msg-btn {
+        background-color: #FEB20F;
+        color: #111111;
+        border: none;
+        padding: 16px 40px;
+        font-size: 15px;
+        font-weight: 600;
+        font-family: kanit, sans-serif;
+        text-transform: uppercase;
+        border-radius: 6px;
+        cursor: pointer;
+        letter-spacing: 1px;
+        width: 100%;
+    }
+
+    .footer-msg-btn:hover {
+        background-color: #e0a00b;
+    }
+
+    @media (max-width: 768px) {
+        .footer-section {
+            flex-direction: column;
+            padding: 50px 24px;
+            text-align: center;
+        }
+        .footer-email {
+            justify-content: center;
+        }
+        .footer-logo img {
+            width: 160px;
+        }
+    }
+    </style>
+</head>
+
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg" id="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="./IBT-Lg-4.png" alt="Ibadan Tech Expo" width="124" height="54.63" class="d-inline-block align-text-top">
+            </a>
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto" style="font-size: 16px;">
+                    <li class="nav-item"><a class="nav-link" href="#" style="color: white; padding: 14px 7px;">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" style="color: white; padding: 14px 7px;">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" style="color: white; padding: 14px 7px;">Venue</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" style="color: white; padding: 14px 7px;">Speakers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" style="color: white; padding: 14px 7px;">Sponsor</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" style="color: white; padding: 14px 7px;">Awards</a></li>
+                </ul>
+                <button class="btn" type="button"
+                        style="background-color: #FEB20F; color: white; border: none; padding: 15px 30px; font-size: 17px; border-radius: 5px;">
+                    Become a Sponsor
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <h2 id="page-title" class="text-center text-white mt-5">SHAPING THE FUTURE OF TECHNOLOGY IN OYO STATE</h2>
+    <p class="text-center text-white mb-5" style="font-size: 20px; padding-top: 10px;">Largest convergence of tech enthusiasts in the city of Ibadan.</p>
+
+    <div class="d-flex justify-content-center mb-3">
+        <button class="btn" style="background-color: #FEB20F; color: black; border: none; padding: 15px 30px; font-size: 17px; border-radius: 5px;">Become A Sponsor</button>
+        <button class="btn ms-3" style="background-color: #FEB20F; color: black; border: none; padding: 15px 30px; font-size: 17px; border-radius: 5px;">Buy Tickets</button>
+    </div>
+
+    <!-- VIDEO -->
+    <div class="video-section">
+        <div class="video-container" id="videoContainer" onclick="playVideo()">
+
+            <img class="video-thumbnail"
+                src="https://img.youtube.com/vi/G_y32T_KyFg/maxresdefault.jpg"
+                alt="Ibadan Tech Expo 2024 Video Highlight"
+                id="videoThumb">
+
+            <!-- Hover overlay -->
+            <div class="hover-overlay">
+                <div class="hover-title">Ibadan Tech Expo 2024 Highlights</div>
+                <div class="hover-features">
+                    <span>Tech Talks</span>
+                    <span>Networking</span>
+                    <span>Exhibitions</span>
+                    <span>Awards</span>
+                    <span>Live Demos</span>
+                    <span>Workshops</span>
+                </div>
+                <div class="hover-desc">Relive the biggest tech gathering in Ibadan — featuring industry leaders, startups, and innovators from across Oyo State.</div>
+                <div class="hover-cta">▶ Click to watch</div>
+            </div>
+
+            <!-- Play button -->
+            <div class="play-overlay" id="playOverlay">
+                <div class="play-btn">
+                    <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+                </div>
+            </div>
+
+            <!-- YouTube iframe -->
+            <iframe
+                id="youtubeFrame"
+                src=""
+                data-src="https://www.youtube.com/embed/G_y32T_KyFg?autoplay=1"
+                title="Ibadan Tech Expo 2024 Video Highlight"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <!-- Scrolling text -->
+    <div class="marquee-text">
+        <span>IBADAN TECH EXPO 2025</span>
+        <span>IBADAN TECH EXPO 2025</span>
+        <span>IBADAN TECH EXPO 2025</span>
+        <span>IBADAN TECH EXPO 2025</span>
+        <span>IBADAN TECH EXPO 2025</span>
+        <span>IBADAN TECH EXPO 2025</span>
+        <span>IBADAN TECH EXPO 2025</span>
+        <span>IBADAN TECH EXPO 2025</span>
+    </div>
+
+    <!-- Cityscape SVG -->
+    <svg class="cityscape" viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <rect width="1440" height="150" fill="#feb209"/>
+        <rect x="0"    y="60"  width="40"  height="100" fill="#141843"/>
+        <rect x="10"   y="30"  width="20"  height="30"  fill="#141843"/>
+        <rect x="50"   y="80"  width="30"  height="80"  fill="#141843"/>
+        <rect x="90"   y="50"  width="50"  height="110" fill="#141843"/>
+        <rect x="100"  y="30"  width="10"  height="20"  fill="#141843"/>
+        <rect x="150"  y="70"  width="35"  height="90"  fill="#141843"/>
+        <rect x="195"  y="40"  width="25"  height="120" fill="#141843"/>
+        <rect x="230"  y="65"  width="40"  height="95"  fill="#141843"/>
+        <rect x="280"  y="45"  width="30"  height="115" fill="#141843"/>
+        <rect x="320"  y="75"  width="45"  height="85"  fill="#141843"/>
+        <rect x="375"  y="35"  width="20"  height="125" fill="#141843"/>
+        <rect x="405"  y="60"  width="50"  height="100" fill="#141843"/>
+        <rect x="465"  y="50"  width="30"  height="110" fill="#141843"/>
+        <rect x="505"  y="80"  width="40"  height="80"  fill="#141843"/>
+        <rect x="555"  y="40"  width="25"  height="120" fill="#141843"/>
+        <rect x="590"  y="65"  width="45"  height="95"  fill="#141843"/>
+        <rect x="645"  y="30"  width="30"  height="130" fill="#141843"/>
+        <rect x="685"  y="55"  width="50"  height="105" fill="#141843"/>
+        <rect x="745"  y="70"  width="35"  height="90"  fill="#141843"/>
+        <rect x="790"  y="45"  width="40"  height="115" fill="#141843"/>
+        <rect x="840"  y="60"  width="25"  height="100" fill="#141843"/>
+        <rect x="875"  y="35"  width="50"  height="125" fill="#141843"/>
+        <rect x="935"  y="75"  width="30"  height="85"  fill="#141843"/>
+        <rect x="975"  y="50"  width="45"  height="110" fill="#141843"/>
+        <rect x="1030" y="65"  width="35"  height="95"  fill="#141843"/>
+        <rect x="1075" y="40"  width="20"  height="120" fill="#141843"/>
+        <rect x="1105" y="70"  width="50"  height="90"  fill="#141843"/>
+        <rect x="1165" y="55"  width="30"  height="105" fill="#141843"/>
+        <rect x="1205" y="30"  width="40"  height="130" fill="#141843"/>
+        <rect x="1255" y="60"  width="25"  height="100" fill="#141843"/>
+        <rect x="1290" y="45"  width="50"  height="115" fill="#141843"/>
+        <rect x="1350" y="75"  width="35"  height="85"  fill="#141843"/>
+        <rect x="1395" y="50"  width="45"  height="110" fill="#141843"/>
+    </svg>
+
+<div class="about-section">
+
+    <!-- Left: Big heading -->
+    <div class="about-left">
+        <h2>
+            What is
+            <span>Ibadan</span>
+            <span>Tech</span>
+            <span>Expo!?</span>
+        </h2>
+    </div>
+
+    <!-- Right: Description -->
+    <div class="about-right">
+        <p>
+            <strong>Ibadan Tech Expo</strong> is an annual conference where innovation meets
+            opportunity! We are thrilled to announce the return of this landmark
+            event. Ibadan Tech Expo has quickly established itself as the premier
+            tech gathering in the region.
+        </p>
+        <p>
+            Bringing together the most audacious thinkers, innovators and
+            investors in Oyo State tech ecosystem, from edutech to fintech, e-commerce,
+            renewable energy, tech policy, AI, telecommunications,
+            cloud computing and more.
+        </p>
+    </div>
+
+</div>
+
+<!-- Audience image banner -->
+<img 
+    class="event-image-banner"
+    src="https://ibadantechexpo.com/wp-content/uploads/2025/03/Frame-1000001468-1.png"
+    alt="Ibadan Tech Expo Audience"
+>
+
+<!-- Event Details Section -->
+<div class="event-details-section">
+    <h2>2025 Event Details</h2>
+
+    <div class="event-stats">
+        <div class="stat-card">
+            <div class="stat-number">15,000</div>
+            <div class="stat-label">Guests</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">100</div>
+            <div class="stat-label">Tech Companies</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">30</div>
+            <div class="stat-label">Speakers</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">1</div>
+            <div class="stat-label">Venue</div>
+        </div>
+    </div>
+</div>
+<div class="venue-outer">
+    <div class="venue-section">
+        <div class="venue-card">
+
+            <!-- Left: Venue Image -->
+            <div class="venue-image">
+                <img src="https://ibadantechexpo.com/wp-content/uploads/2024/06/ibte-bg-4.webp" alt="International Conference Center University of Ibadan">
+            </div>
+
+            <!-- Right: Event Info -->
+            <div class="venue-info">
+
+                <div class="venue-info-item">
+                    <h3>Date:</h3>
+                    <p>Saturday 25th October 2025</p>
+                </div>
+
+                <div class="venue-info-item">
+                    <h3>Time:</h3>
+                    <p>9:00am Prompt</p>
+                </div>
+
+                <div class="venue-info-item">
+                    <h3>Venue:</h3>
+                    <p>International Conference Center, University of Ibadan Second gate. Agbowo, UI, Ibadan</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="speakers-section">
+    <div class="speakers-heading">
+        <h2>
+            Meet
+            <span>Ibadan Tech Expo</span>
+            2025 Event Speakers
+        </h2>
+    </div>
+</div>
+
+<div class="speakers-slider-section">
+
+    <div style="position: relative;">
+        <!-- Prev Button -->
+        <button class="slider-btn prev" onclick="slideMove(-1)">&#8249;</button>
+
+        <!-- Slider -->
+        <div class="slider-wrapper">
+            <div class="slider-track" id="sliderTrack">
+
+                <!-- Speaker 1 -->
+                <div class="speaker-card">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2025/10/s3-1491x1536.png" alt="Mary Alege">
+                    <div class="speaker-info">
+                    </div>
+                </div>
+
+                <!-- Speaker 2 -->
+                <div class="speaker-card">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2025/10/s2-1491x1536.png" alt="Olamide Alao-Akala">
+                    <div class="speaker-info">
+                    </div>
+                </div>
+
+                <!-- Speaker 3 -->
+                <div class="speaker-card">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2025/10/s1-2-1491x1536.png" alt="Olawale Omotoso">
+                    <div class="speaker-info">
+                    </div>
+                </div>
+
+                <!-- Speaker 4 -->
+                <div class="speaker-card">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2025/07/Speaker-2-1491x1536.png" alt="Speaker 4">
+                    <div class="speaker-info">
+                    </div>
+                </div>
+
+                <!-- Speaker 5 -->
+                <div class="speaker-card">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2025/07/Speaker-3.png" alt="Speaker 5">
+                    <div class="speaker-info">
+                    </div>
+                </div>
+
+                <!-- Speaker 6 -->
+                <div class="speaker-card">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2025/07/Mask-group-1491x1536.png" alt="Speaker 6">
+                    <div class="speaker-info">
+                    </div>
+                </div>
+                
+                <!-- Speaker 7 -->
+                <div class="speaker-card">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2025/07/Speaker-6-1491x1536.png" alt="Speaker 7">
+                    <div class="speaker-info">
+                    </div>
+                </div>
+
+                <!-- Speaker 8 -->
+                <div class="speaker-card">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2025/08/speak9-1491x1536.png" alt="Omolade Samuel Femi">
+                    <div class="speaker-info">
+                    </div>
+                </div>
+
+                <!-- Speaker 9 -->
+                <div class="speaker-card">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2025/08/speak8-1491x1536.png" alt="Lekan Lawal">
+                    <div class="speaker-info">
+                    </div>
+                </div>
+
+                <!-- Speaker 10  -->
+                <div class="speaker-card">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2025/07/sa-ibte.png" alt="Speaker 10">
+                    <div class="speaker-info">
+                    </div>
+                </div>
+
+                <!-- Speaker 11 -->
+                <div class="speaker-card">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2025/07/Speaker-4-1491x1536.png" alt="Speaker 11">
+                    <div class="speaker-info">
+                    </div>
+                </div>
+
+                <!-- Speaker 12 -->
+                <div class="speaker-card">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2025/08/Speaker-5-1-1491x1536.png" alt="Speaker 6">
+                    <div class="speaker-info">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Next Button -->
+        <button class="slider-btn next" onclick="slideMove(1)">&#8250;</button>
+    </div>
+
+    <!-- Dots -->
+    <div class="slider-dots" id="sliderDots"></div>
+
+</div>
+<div class="tickets-section">
+    <div class="tickets-heading">
+        <h2>Event Tickets</h2>
+        <p>Secure your preferred ticket now and immerse yourself in the world of tech innovation, networking with industry experts, and the chance to win exciting tech gadgets.</p>
+    </div>
+</div>
+
+<div class="tickets-grid">
+
+    <!-- Basic Ticket -->
+    <div class="ticket-card basic">
+        <img class="ticket-img" src="https://ibadantechexpo.com/wp-content/uploads/2025/10/Mark-Ttt.png" alt="Basic Ticket">
+        <h3>Mark Zuckerberg<br>Basic Ticket</h3>
+        <div class="ticket-price">₦2,500</div>
+        <button class="ticket-buy-btn">Buy Tickets</button>
+        <p class="ticket-desc">This ticket only guarantees you a seat and entry into the general area of the main hall</p>
+    </div>
+
+    <!-- VIP Ticket -->
+    <div class="ticket-card vip">
+        <img class="ticket-img" src="https://ibadantechexpo.com/wp-content/uploads/2025/10/Bill-Ttt.png" alt="VIP Ticket">
+        <h3>Bill Gate<br>VIP Ticket</h3>
+        <div class="ticket-price">₦25,000</div>
+        <button class="ticket-buy-btn">Buy Tickets</button>
+        <ul class="ticket-features">
+            <li>This ticket gets you a good view front seat.</li>
+            <li>Access to discussions and networking with speakers.</li>
+            <li>Gifts, merchandise and packages from sponsors.</li>
+            <li>Complimentary drinks</li>
+        </ul>
+    </div>
+
+    <!-- VVIP Ticket -->
+    <div class="ticket-card vvip">
+        <img class="ticket-img" src="https://ibadantechexpo.com/wp-content/uploads/2025/10/Elon-Ttt.png" alt="VVIP Ticket">
+        <h3>Elon Musk<br>VVIP Ticket</h3>
+        <div class="ticket-price">₦250,000</div>
+        <button class="ticket-buy-btn">Buy Tickets</button>
+        <ul class="ticket-features">
+            <li>The Elon Musk gets you a reserved branded VIP table for 6 at the event. You and 5 of your friends gets a front row table.</li>
+            <li>Priority entry (No queue)</li>
+            <li>Access to discussions and networking with facilitators, speakers and sponsors.</li>
+            <li>Pictures with speakers and sponsors.</li>
+            <li>Gifts, merchandise and packages from sponsors.</li>
+            <li>Premium drinks and snacks.</li>
+        </ul>
+    </div>
+
+  </div>
+<div class="awards-section">
+
+    <!-- Left: Text -->
+    <div class="awards-left">
+
+        <!-- AWARDS badge -->
+        <div class="awards-badge">
+            <span class="badge">AWARDS</span>
+        </div>
+
+        <h2>The Ibadan<br>Tech Awards<br>2025</h2>
+
+        <p>Vote for your favourite tech company in oyo state</p>
+
+        <button class="awards-vote-btn">Vote Now</button>
+
+    </div>
+
+    <!-- Right: Trophy image in circle -->
+    <div class="awards-right">
+        <div class="awards-trophy-circle">
+            <img src="https://ibadantechexpo.com/wp-content/uploads/2025/03/Award.png" alt="Ibadan Tech Award Trophy">
+        </div>
+    </div>
+</div>
+
+<div class="testimonials-section">
+
+    <!-- Left: Text -->
+    <div class="testimonials-left">
+        <div class="testimonials-label">Testimonials</div>
+        <h2>What People<br>Have Said</h2>
+    </div>
+
+    <!-- Right: Image -->
+    <div class="testimonials-right">
+        <img
+            class="testimonials-img"
+            src="https://ibadantechexpo.com/wp-content/uploads/2025/03/JAY8989-1.png"
+            alt="Ibadan Tech Expo attendees"
+        >
+    </div>
+</div>
+
+<div class="testimonials-cards-section">
+<!-- Hidden radio buttons — one per card -->
+    <input type="radio" name="tslide" id="ts1" checked hidden>
+    <input type="radio" name="tslide" id="ts2" hidden>
+    <input type="radio" name="tslide" id="ts3" hidden>
+    <input type="radio" name="tslide" id="ts4" hidden>
+    <div class="testimonials-slider-wrapper">
+        <div class="testimonials-track" id="testimonialsTrack">
+
+            <!-- Card 1 -->
+            <label for="ts2" class="testimonial-card">
+                <div class="testimonial-quote-icon">"</div>
+                <p class="testimonial-text">"Ibadan Tech Expo is the largest tech gathering in Oyo State, fostering innovation and networking. Honored as 'Tech Personality of the Year,' I applaud the organizers for an incredible event!"</p>
+                <div class="testimonial-author">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2024/06/IBTE-24-Speakers-8.png" alt="Sam Aiyesoro">
+                    <div class="testimonial-author-info">
+                        <h4>Sam Aiyesoro</h4>
+                        <p>Wiseki Technologies</p>
+                    </div>
+                </div>
+            </label>
+
+            <!-- Card 2 -->
+            <label for="ts3" class="testimonial-card">
+                <div class="testimonial-quote-icon">"</div>
+                <p class="testimonial-text">"I want to see more collaboration like we supported Ibadan Tech Expo"</p>
+                <div class="testimonial-author">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2025/03/vm0GNOvH_400x400.png" alt="Engr Seyi Makinde">
+                    <div class="testimonial-author-info">
+                        <h4>Engr Seyi Makinde</h4>
+                        <p>Oyo State Govenor</p>
+                    </div>
+                </div>
+            </label>
+
+            <!-- Card 3 -->
+            <label for="ts4" class="testimonial-card">
+                <div class="testimonial-quote-icon">"</div>
+                <p class="testimonial-text">"Ibadan Tech Expo is a powerful platform for business growth beyond just technology. I shared insights on building sustainable businesses, leveraging tech effectively, and making smart investments. It was inspiring to see the enthusiasm for knowledge and innovation."</p>
+                <div class="testimonial-author">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2024/06/PSpeaker1-73bf4300-1.png" alt="Oloye Akin Alabi">
+                    <div class="testimonial-author-info">
+                        <h4>Oloye Akin Alabi</h4>
+                        <p>Chairman, House Committee on Works</p>
+                    </div>
+                </div>
+            </label>
+
+            <!-- Card 4  -->
+            <div class="testimonial-card last-card">
+                <div class="testimonial-quote-icon">"</div>
+                <p class="testimonial-text">""As part of my commitment to supporting the Ibadan tech community, I was thrilled to contribute to the Ibadan Tech Expo by providing laptops and cash prizes to empower local talents and drive innovation. This event continues to create opportunities for growth, and I look forward to being a part of the next edition!"</p>
+                <div class="testimonial-author">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2024/09/28.png" alt="Person 4">
+                    <div class="testimonial-author-info">
+                        <h4>Amofin Beulah Adeoye</h4>
+                        <p>Founder Beulah Adeoye Foundation</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="testimonial-card">
+                <div class="testimonial-quote-icon">"</div>
+                <p class="testimonial-text">"I want to see more collaboration like we supported Ibadan Tech Expo"</p>
+                <div class="testimonial-author">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2025/03/vm0GNOvH_400x400.png" alt="Engr Seyi Makinde">
+                    <div class="testimonial-author-info">
+                        <h4>Engr Seyi Makinde</h4>
+                        <p>Oyo State Govenor</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <label for="ts4" class="testimonial-card">
+                <div class="testimonial-quote-icon">"</div>
+                <p class="testimonial-text">"Ibadan Tech Expo is a powerful platform for business growth beyond just technology. I shared insights on building sustainable businesses, leveraging tech effectively, and making smart investments. It was inspiring to see the enthusiasm for knowledge and innovation."</p>
+                <div class="testimonial-author">
+                    <img src="https://ibadantechexpo.com/wp-content/uploads/2024/06/PSpeaker1-73bf4300-1.png" alt="Oloye Akin Alabi">
+                    <div class="testimonial-author-info">
+                        <h4>Oloye Akin Alabi</h4>
+                        <p>Chairman, House Committee on Works</p>
+                    </div>
+                </div>
+            </label>
+        </div>
+    </div>
+
+    <!-- Dots -->
+    <div class="testimonials-dots" id="testimonialsDots"></div>
+</div>
+
+<div class="sponsors-section">
+
+    <div class="sponsors-label">Sponsors</div>
+
+    <!-- Prev Button -->
+    <button class="sponsors-btn prev" onclick="sSlide(-1)">&#8249;</button>
+
+    <div class="sponsors-slider-wrapper">
+        <div class="sponsors-track" id="sponsorsTrack">
+
+            <!-- Sponsor 1 -->
+            <div class="sponsor-logo">
+                <img src="https://ibadantechexpo.com/wp-content/uploads/2025/07/oyo.png" alt="Sponsor 1">
+            </div>
+
+            <!-- Sponsor 2 — colored bg -->
+            <div class="sponsor-logo colored">
+                <img src="https://ibadantechexpo.com/wp-content/uploads/2025/07/OH.png" alt="OH Mobility">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Next Button -->
+    <button class="sponsors-btn next" onclick="sSlide(1)">&#8250;</button>
+
+    <!-- Dots -->
+    <div class="sponsors-dots" id="sponsorsDots"></div>
+
+</div>
+
+<div class="why-sponsor-section">
+
+    <!-- Header row -->
+    <div class="why-sponsor-header">
+        <h2>Why Sponsor?</h2>
+        <button class="download-btn">Download Our Sponsorship Proposal</button>
+    </div>
+
+    <!-- Cards grid -->
+    <div class="why-sponsor-grid">
+
+        <!-- Card 1 -->
+        <div class="why-card">
+            <i class="fa-solid fa-handshake" style="color: #ffffff; font-size: 30px;"></i>
+            <h3>Networking with Industry Leaders</h3>
+            <p>Connect with top tech professionals, entrepreneurs, and innovators in Oyo State growing tech ecosystem.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="why-card">
+        <i class="fa-solid fa-lightbulb" style="color: gold; font-size: 30px;"></i>
+            <h3>Cutting-Edge Insights & Trends</h3>
+            <p>Gain firsthand knowledge of digital transformation strategies from expert speakers, panel discussions, and keynote sessions.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="why-card">
+            <i class="fa-solid fa-chart-column" style="color: #28a745; font-size: 30px;"></i>
+            <h3>Career & Business Growth Opportunities</h3>
+            <p>If you're a startup founder, freelancer, or job seeker, the expo offers insights, resources, and mentorship to help you scale your career or business in the digital economy.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="why-card">
+            <i class="fa-solid fa-laptop-code" style="color: #007bff; font-size: 30px;"></i>
+            <h3>Hands-On Learning & Innovation Showcases</h3>
+            <p>Experience live demos, product launches, and tech showcases from leading companies and startups.</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="footer-section">
+
+    <!-- Left: Logo -->
+    <div class="footer-logo">
+        <img src="./IBT-Lg-4.png" alt="Ibadan Tech Expo">
+    </div>
+
+    <!-- Right: Contact -->
+    <div class="footer-contact">
+        <h3>Talk to the Organizers</h3>
+
+        <p>Call/WhatsApp: 07062380867</p>
+
+        <div class="footer-email">
+            <div class="footer-email-icon">✉</div>
+            <span>Ibadantechexpo@gmail.com</span>
+        </div>
+
+        <button class="footer-msg-btn">Send Direct Message</button>
+    </div>
+
+</div>
+
+<script>
+    const sTrack = document.getElementById('sponsorsTrack');
+    const sDotsContainer = document.getElementById('sponsorsDots');
+    const sCards = sTrack.querySelectorAll('.sponsor-logo');
+    const sVisible = window.innerWidth <= 768 ? 1 : 2;
+    const sTotal = Math.ceil(sCards.length / sVisible);
+    let sCurrent = 0;
+
+    // Build dots
+    for (let i = 0; i < sTotal; i++) {
+        const dot = document.createElement('span');
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => sGoTo(i));
+        sDotsContainer.appendChild(dot);
+    }
+
+    function sGoTo(index) {
+        sCurrent = index;
+        const cardWidth = sCards[0].getBoundingClientRect().width + 10;
+        sTrack.style.transform = `translateX(-${sCurrent * sVisible * cardWidth}px)`;
+        document.querySelectorAll('#sponsorsDots span').forEach((d, i) => {
+            d.classList.toggle('active', i === sCurrent);
+        });
+    }
+
+    function sSlide(dir) {
+        sCurrent = (sCurrent + dir + sTotal) % sTotal;
+        sGoTo(sCurrent);
+    }
+</script>
+
+<script>
+    const tTrack = document.getElementById('testimonialsTrack');
+    const tDotsContainer = document.getElementById('testimonialsDots');
+    const tCards = tTrack.querySelectorAll('.testimonial-card');
+    const tVisible = window.innerWidth <= 768 ? 1 : 3;
+    const tTotal = Math.ceil(tCards.length / tVisible);
+    let tCurrent = 0;
+
+    // Build dots
+    for (let i = 0; i < tTotal; i++) {
+        const dot = document.createElement('span');
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => tGoTo(i));
+        tDotsContainer.appendChild(dot);
+    }
+
+    function tGoTo(index) {
+        tCurrent = index;
+        const cardWidth = tCards[0].offsetWidth + 24;
+        tTrack.style.transform = `translateX(-${tCurrent * tVisible * cardWidth}px)`;
+        document.querySelectorAll('#testimonialsDots span').forEach((d, i) => {
+            d.classList.toggle('active', i === tCurrent);
+        });
+    }
+</script>
+
+<script>
+    const track = document.getElementById('sliderTrack');
+    const dotsContainer = document.getElementById('sliderDots');
+    const cards = track.querySelectorAll('.speaker-card');
+    const visibleCount = window.innerWidth <= 768 ? 1 : 3;
+    const totalSlides = Math.ceil(cards.length / visibleCount);
+    let current = 0;
+
+    // Build dots
+    for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('span');
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => goTo(i));
+        dotsContainer.appendChild(dot);
+    }
+
+    function goTo(index) {
+        current = index;
+        const cardWidth = cards[0].offsetWidth + 24;
+        track.style.transform = `translateX(-${current * visibleCount * cardWidth}px)`;
+        document.querySelectorAll('.slider-dots span').forEach((d, i) => {
+            d.classList.toggle('active', i === current);
+        });
+    }
+
+    function slideMove(dir) {
+        current = (current + dir + totalSlides) % totalSlides;
+        goTo(current);
+    }
+</script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <script>
+        function playVideo() {
+            const container = document.getElementById('videoContainer');
+            const overlay = document.getElementById('playOverlay');
+            const iframe = document.getElementById('youtubeFrame');
+            const thumb = document.getElementById('videoThumb');
+            const hoverOverlay = container.querySelector('.hover-overlay');
+
+            iframe.src = iframe.dataset.src;
+            iframe.style.display = 'block';
+
+            thumb.style.display = 'none';
+            overlay.style.display = 'none';
+            hoverOverlay.style.display = 'none';
+
+            container.style.paddingBottom = '39.375%';
+            container.style.height = '0';
+            container.style.position = 'relative';
+        }
+    </script>
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+    style="position: fixed; bottom: 30px; right: 30px; background-color: #2d2d2d;
+    color: white; border: none; width: 50px; height: 45px; border-radius: 8px;
+    font-size: 22px; cursor: pointer; z-index: 9999; display: flex;
+    align-items: center; justify-content: center;">
+    &#8963;
+</button>
+
+</body>
+</html>
