@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar Section</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<style>
+    * {
+        margin: 0; 
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    #navbar {
+            background-color: #141843;
+            font-family: kanit, sans-serif;
+            color: white;
+            position: relative;
+            z-index: 1000;
+            border-bottom: #313ba4 1.2px solid;
+        }
+        .nav-link:hover {
+            color: #FEB20F !important;
+        }
+        .navbar-toggler {
+            border-color: white;
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+        .btn:hover {
+            background-color: #e0a00b;
+        }
+        #page-title {
+            font-size: 58px;
+            font-weight: bold;
+            padding: 50px 20px 0;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        @media (max-width: 768px) {
+            #page-title {
+                font-size: 32px;
+            }
+        }
+
+    .hero-section {
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        overflow: hidden;
+    }
+
+    .hero-bg {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+        object-position: center;
+        z-index: 0;
+        filter: brightness(0.5);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        padding: 0 40px 0;
+    }
+
+    .hero-content h1 {
+        font-family: kanit, sans-serif;
+        font-weight: 700;
+        color: white;
+        line-height: 0.9;
+        margin: 0;
+    }
+
+    .hero-content h1 .line1 {
+        font-size: clamp(60px, 10vw, 130px);
+        display: block;
+    }
+
+    .hero-content h1 .line2 {
+        font-size: clamp(80px, 16vw, 220px);
+        display: block;
+        letter-spacing: 7px;
+    }
+
+    .hero-content h1 .line3 {
+        font-size: clamp(80px, 16vw, 220px);
+        display: block;
+        letter-spacing: 7px;
+    }
+
+    .hero-btns {
+        display: flex;
+        gap: 0;
+        width: 100%;
+        position: relative;
+        z-index: 1;
+        margin-top: 20px;
+    }
+
+    .hero-btns a {
+        flex: 1;
+        background-color: #FEB20F;
+        color: #141843;
+        text-decoration: none;
+        text-align: center;
+        padding: 22px 10px;
+        font-size: 16px;
+        font-weight: 900;
+        font-family: kanit, sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-right: 2px solid #141843;
+        transition: background-color 0.2s;
+    }
+
+    .hero-btns a:last-child {
+        border-right: none;
+    }
+
+    .hero-btns a:hover {
+        background-color: #e0a00b;
+    }
+
+    @media (max-width: 768px) {
+        .hero-content {
+            padding: 0 20px;
+        }
+        .hero-btns {
+            flex-direction: column;
+        }
+        .hero-btns a {
+            border-right: none;
+            border-bottom: 2px solid #141843;
+        }
+        .hero-btns a:last-child {
+            border-bottom: none;
+        }
+    }
+
+    .about-ibte-section {
+        background-color: #f0f0f0;
+        padding: 80px;
+        display: flex;
+        align-items: center;
+        gap: 60px;
+    }
+
+    .about-ibte-left {
+        flex: 1;
+    }
+
+    .about-ibte-left h2 {
+        font-family: kanit, sans-serif;
+        font-weight: 900;
+        line-height: 1;
+        margin-bottom: 30px;
+    }
+
+    .about-ibte-left h2 .about-line1 {
+        display: block;
+        font-size: 52px;
+        color: #FEB20F;
+    }
+
+    .about-ibte-left h2 .about-line2 {
+        display: block;
+        font-size: 80px;
+        color: #141843;
+        text-transform: uppercase;
+        letter-spacing: -2px;
+    }
+
+    .about-ibte-left p {
+        font-size: 17px;
+        color: #141843;
+        font-family: kanit, sans-serif;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .about-ibte-right {
+        flex: 1;
+        position: relative;
+        background-color: white
+        border-radius: 16px;
+        overflow: hidden;
+        min-height: 500px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+    }
+
+    .about-ibte-right img {
+        position: relative;
+        z-index: 1;
+        width: 85%;
+        object-fit: contain;
+        display: block;
+    }
+
+    @media (max-width: 768px) {
+        .about-ibte-section {
+            flex-direction: column;
+            padding: 50px 24px;
+        }
+        .about-ibte-left h2 .about-line1 {
+            font-size: 36px;
+        }
+        .about-ibte-left h2 .about-line2 {
+            font-size: 56px;
+        }
+        .about-ibte-right {
+            width: 100%;
+            min-height: 350px;
+        }
+    }
+
+    .event-details-page {
+        background-color: #f0f0f0;
+        padding: 70px 80px;
+    }
+
+    .event-details-page h2 {
+        font-size: 60px;
+        font-weight: 700;
+        color: #141843;
+        font-family: kanit, sans-serif;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+        letter-spacing: 2px;
+    }
+
+    .event-details-divider {
+        width: 100%;
+        height: 2px;
+        background-color: #FEB20F;
+        margin-bottom: 50px;
+    }
+
+    .event-details-body {
+        display: flex;
+        align-items: flex-start;
+        gap: 60px;
+    }
+
+    .event-details-img {
+        flex: 1.2;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .event-details-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-radius: 16px;
+    }
+
+    .event-details-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .event-detail-item h3 {
+        font-size: 36px;
+        font-weight: 900;
+        color: #141843;
+        font-family: kanit, sans-serif;
+        margin-bottom: 8px;
+    }
+
+    .event-detail-item p {
+        font-size: 17px;
+        font-weight: 500;
+        color: #333333;
+        font-family: kanit, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    @media (max-width: 768px) {
+        .event-details-page {
+            padding: 50px 24px;
+        }
+        .event-details-page h2 {
+            font-size: 38px;
+        }
+        .event-details-body {
+            flex-direction: column;
+        }
+        .event-detail-item h3 {
+            font-size: 26px;
+        }
+    }
+
+    .sponsor-cta-section {
+        background-color: #f0f0f0;
+        padding: 60px 80px;
+    }
+
+    .sponsor-cta-card {
+        background-color: #ffffff;
+        border-radius: 20px;
+        padding: 60px 40px;
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 50px;
+    }
+
+    .sponsor-cta-card h2 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #141843;
+        font-family: kanit, sans-serif;
+        line-height: 1.4;
+        margin-bottom: 36px;
+    }
+
+    .sponsor-cta-card h2 span {
+        font-weight:700;
+    }
+
+    .sponsor-cta-btns {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .sponsor-cta-btns a {
+        background-color: #FEB20F;
+        color: #141843;
+        text-decoration: none;
+        padding: 18px 60px;
+        font-size: 17px;
+        font-weight: 700;
+        font-family: kanit, sans-serif;
+        text-transform: uppercase;
+        border-radius: 50px;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: background-color 0.2s;
+        min-width: 400px;
+        justify-content: center;
+    }
+
+    .sponsor-cta-btns a:hover {
+        background-color: #e0a00b;
+    }
+
+    .whatsapp-icon {
+        font-size: 20px;
+    }
+
+    /* Bottom 3 buttons */
+    .sponsor-bottom-btns {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        flex-wrap: wrap;
+    }
+
+    .sponsor-bottom-btns a {
+        background-color: #FEB20F;
+        color: #141843;
+        text-decoration: none;
+        padding: 18px 40px;
+        font-size: 17px;
+        font-weight: 700;
+        font-family: kanit, sans-serif;
+        text-transform: uppercase;
+        border-radius: 50px;
+        letter-spacing: 1px;
+        transition: background-color 0.2s;
+    }
+
+    .sponsor-bottom-btns a:hover {
+        background-color: #e0a00b;
+    }
+
+    @media (max-width: 768px) {
+        .sponsor-cta-section {
+            padding: 40px 24px;
+        }
+        .sponsor-cta-card {
+            padding: 40px 24px;
+        }
+        .sponsor-cta-card h2 {
+            font-size: 22px;
+        }
+        .sponsor-cta-btns a {
+            min-width: unset;
+            width: 100%;
+            padding: 16px 20px;
+        }
+        .sponsor-bottom-btns {
+            flex-direction: column;
+            align-items: center;
+        }
+        .sponsor-bottom-btns a {
+            width: 100%;
+            text-align: center;
+        }
+    }
+    .supported-by-section {
+        background-color: #f0f0f0;
+        padding: 40px 80px 60px;
+    }
+
+    .supported-by-card {
+        background-color: #ffffff;
+        border-radius: 20px;
+        padding: 60px 40px;
+        text-align: center;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .supported-by-card img {
+        width: 280px;
+        object-fit: contain;
+        display: block;
+        margin: 0 auto 30px;
+    }
+
+    .supported-by-card h2 {
+        font-size: 36px;
+        font-weight: 900;
+        color: #141843;
+        font-family: kanit, sans-serif;
+        line-height: 1.3;
+        margin: 0;
+    }
+
+    @media (max-width: 768px) {
+        .supported-by-section {
+            padding: 30px 24px 50px;
+        }
+        .supported-by-card {
+            padding: 40px 24px;
+        }
+        .supported-by-card img {
+            width: 200px;
+        }
+        .supported-by-card h2 {
+            font-size: 26px;
+        }
+    }
+</style>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg" id="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="./index.html">
+                <img src="./IBT-Lg-4.png" alt="Ibadan Tech Expo" width="124" height="54.63" class="d-inline-block align-text-top">
+            </a>
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto" style="font-size: 16px;">
+                    <li class="nav-item"><a class="nav-link" href="#home" style="color: white; padding: 14px 7px;">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about" style="color: white; padding: 14px 7px;">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#venue" style="color: white; padding: 14px 7px;">Venue</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" style="color: white; padding: 14px 7px;">Speakers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sponsor" style="color: white; padding: 14px 7px;">Sponsor</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" style="color: white; padding: 14px 7px;">Awards</a></li>
+                </ul>
+                <button class="btn" type="button"
+                        style="background-color: #FEB20F; color: white; border: none; padding: 15px 30px; font-size: 17px; border-radius: 5px;">
+                    <a href="https://api.whatsapp.com/send?phone=2347062380867&text=I%20want%20to%20sponsor%20Ibadan%20Tech%20Expo%202025" target="_blank" style="color: white; text-decoration: none; margin-left: 8px;">Become a Sponsor</a>
+                </button>
+            </div>
+        </div>
+    </nav>
+<div class="hero-section" id="home">
+
+    <!-- Background image -->
+    <img class="hero-bg" src="https://ibadantechexpo.com/wp-content/uploads/2024/06/ibte-bg-4.webp" alt="Ibadan Tech Expo Venue">
+
+    <!-- Big text -->
+    <div class="hero-content">
+        <h1>
+            <span class="line1">Ibadan</span>
+            <span class="line2">TECH EXPO</span>
+            <span class="line3">2024</span>
+        </h1>
+    </div>
+
+    <!-- Bottom buttons -->
+    <div class="hero-btns">
+        <a href="#">Buy Ticket</a>
+        <a href="https://api.whatsapp.com/send?phone=2347062380867&text=I%20want%20to%20sponsor%20Ibadan%20Tech%20Expo%202024">Become a Sponsor</a>
+        <a href="#">Vote for Ibadan Tech Awards</a>
+    </div>
+
+</div>
+
+<div class="about-ibte-section" id="about">
+
+    <!-- Left: Text -->
+    <div class="about-ibte-left">
+        <h2>
+            <span class="about-line1">About Ibadan</span>
+            <span class="about-line2">Tech Expo</span>
+        </h2>
+        <p>Welcome to Ibadan Tech Expo 2024 — a dynamic and vibrant gathering that celebrates the world of technology and innovation in Ibadan, Nigeria's largest city by landmass. The Ibadan Tech Expo aims to create an inclusive and engaging environment that brings together a diverse community of tech enthusiasts, professionals, and stakeholders. Whether you're a seasoned industry veteran or a newcomer looking to explore the exciting possibilities of the tech scene, this event is tailor-made for you.</p>
+    </div>
+
+    <!-- Right: Image with decorations -->
+    <div class="about-ibte-right">
+        <div class="gold-sq"></div>
+        <img src="https://ibadantechexpo.com/wp-content/uploads/2024/06/IBTECHEXPO-ABOUT-1-2048x2048.jpg" alt="Ibadan Tech Expo VR">
+    </div>
+
+</div>
+<div class="event-details-page" id="venue">
+
+    <!-- Heading -->
+    <h2>Event Details</h2>
+
+    <!-- Gold divider line -->
+    <div class="event-details-divider"></div>
+
+    <!-- Body: image + info -->
+    <div class="event-details-body">
+
+        <!-- Left: Venue image -->
+        <div class="event-details-img">
+            <img src="https://ibadantechexpo.com/wp-content/uploads/2024/06/F6sGnUjXoAAhtb.jpg" alt="International Conference Center University of Ibadan">
+        </div>
+
+        <!-- Right: Date, Venue, Time -->
+        <div class="event-details-info">
+
+            <div class="event-detail-item">
+                <h3>Date:-</h3>
+                <p>Saturday, 28th September 2024</p>
+            </div>
+
+            <div class="event-detail-item">
+                <h3>Venue:-</h3>
+                <p>International Conference Center, University of Ibadan Second gate. Agbowo, UI, Ibadan</p>
+            </div>
+
+            <div class="event-detail-item">
+                <h3>Time:-</h3>
+                <p>9am</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="sponsor-cta-section" id="sponsor">
+
+    <!-- White card -->
+    <div class="sponsor-cta-card">
+        <h2>For sponsorship or enquiries call or<br>WhatsApp 07062380867</h2>
+
+        <div class="sponsor-cta-btns">
+            <!-- WhatsApp button -->
+            <a href="https://api.whatsapp.com/send?phone=2347062380867&text=I%20want%20to%20sponsor%20Ibadan%20Tech%20Expo%202024" target="_blank">
+                <span class="whatsapp-icon">&#9742;</span>
+                Become a Sponsor
+            </a>
+
+            <!-- Download button -->
+            <a href="https://ibadantechexpo.com/wp-content/uploads/2024/06/IBTE-2024-Sponsorship.pdf" download>
+                Download Sponsorship Proposal
+            </a>
+        </div>
+    </div>
+
+    <!-- Bottom 3 buttons -->
+    <div class="sponsor-bottom-btns">
+        <a href="#ticket" onclick="showPage('tickets-page')">Buy Ticket</a>
+        <a href="https://api.whatsapp.com/send?phone=2347062380867&text=I%20want%20to%20sponsor%20Ibadan%20Tech%20Expo%202024" target="_blank">Become a Sponsor</a>
+        <a href="#" onclick="showPage('awards-page')">Vote for Ibadan Tech Awards</a>
+    </div>
+
+</div>
+
+<div class="supported-by-section">
+    <div class="supported-by-card">
+
+        <!-- Oyo State coat of arms -->
+        <img src="https://ibadantechexpo.com/wp-content/uploads/2024/09/oyo-state-govt-600x544.png" alt="Oyo State Government">
+
+        <h2>Proudly Supported By:-<br>The Oyo State Government</h2>
+
+    </div>
+</div>
+</body>
+</html>
